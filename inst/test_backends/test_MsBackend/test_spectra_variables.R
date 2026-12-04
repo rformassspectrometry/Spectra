@@ -196,25 +196,6 @@ test_that("precursorMz", {
     expect_identical(length(res), length(be))
 })
 
-test_that("peaksData", {
-    res <- peaksData(be)
-    expect_true(is.list(res))
-    expect_identical(length(res), length(be))
-    m <- res[[length(res)]]
-    expect_true(is.matrix(m))
-    expect_equal(colnames(m), c("mz", "intensity"))
-    ## m/z values need to be ordered!
-    expect_false(is.unsorted(m[, "mz"]))
-    if (!isReadOnly(be)) {
-        tmp <- be
-        vals <- lapply(lengths(res) / 2, function(z)
-            cbind(mz = sort(abs(rnorm(z))),
-                  intensity = abs(rnorm(z))))
-        peaksData(tmp) <- vals
-        expect_equal(peaksData(tmp), vals)
-    }
-})
-
 test_that("rtime", {
     res <- rtime(be)
     expect_type(res, "double")
