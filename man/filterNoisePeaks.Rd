@@ -20,7 +20,7 @@ filterNoisePeaks(
 \code{method = "uniform_intensity"} (the default) is supported.}
 
 \item{minPeakCount}{\code{integer(1)} with the minimal required number of peaks
-of a spectrum to apply the filter.}
+of a spectrum to apply the filter. Defaults to \code{minPeakCount = 30}.}
 
 \item{intensityQuantile}{\code{numeric(1)} defining the intensity quantile below
 which peak intensities are used to model noise (defaults to
@@ -67,10 +67,10 @@ returned unfiltered.
 For \verb{method = "uniform_intensity}": the method fits (robustly) a linear
 model explaining the peak intensity by the rank of the peak (in the
 intensity-ordered peak list) for peaks with an intensity below the
-\code{intensityQuantile} intensity quantile. Peaks are retained if their
-measured intensity is considerably larger than the expected intensity
+\code{intensityQuantile} (by default the 75\% quantile). Peaks are retained if
+their measured intensity is considerably larger than the expected intensity
 following the background distribution (i.e., larger than 3 times the
-standard deviation of the noise model residuals). True fragment peaks are
+standard deviation of the noise model residuals). \emph{True} fragment peaks are
 thus required to have intensities larger than expected from the (uniform)
 background distribution. See examples below for a graphical illustration
 of the approach.

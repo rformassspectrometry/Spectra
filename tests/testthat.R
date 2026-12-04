@@ -38,6 +38,20 @@ test_dir(test_suite, stop_on_failure = TRUE)
 be <- backendInitialize(MsBackendMemory(), spectraData(be))
 test_dir(test_suite, stop_on_failure = TRUE)
 
+## With additional peaks variables
+be_back <- be
+pd <- peaksData(be)
+pd <- lapply(pd, function(z) {
+    z <- as.data.frame(z)
+    z$index <- as.character(seq_len(nrow(z)))
+    z
+})
+peaksData(be) <- pd
+expect_equal(peaksVariables(be), c("mz", "intensity", "index"))
+test_dir(test_suite, stop_on_failure = TRUE)
+
+be <- be_back
+
 ## be <- sciex_hd5[1:10]
 ## test_dir(test_suite, stop_on_failure = TRUE)
 
