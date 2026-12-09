@@ -1,7 +1,7 @@
 # Creating new \`MsBackend\` classes
 
 **Package**:
-*[Spectra](https://bioconductor.org/packages/3.24/Spectra)*\
+*[Spectra](https://bioconductor.org/packages/3.25/Spectra)*\
 **Authors**: RforMassSpectrometry Package Maintainer \[cre\], Laurent
 Gatto \[aut\] (ORCID: <https://orcid.org/0000-0002-1520-2268>), Johannes
 Rainer \[aut\] (ORCID: <https://orcid.org/0000-0002-6977-7147>),
@@ -13,8 +13,8 @@ Garcia-Aloy \[ctb\] (ORCID: <https://orcid.org/0000-0002-1330-6610>),
 Guillaume Deflandre \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-1257-2416>), Ahlam Mentag \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-5438-7067>)\
-**Last modified:** 2026-10-30 12:51:43.782394\
-**Compiled**: Fri Oct 30 13:07:21 2026
+**Last modified:** 2026-12-09 06:45:39.59153\
+**Compiled**: Wed Dec 9 07:01:28 2026
 
 ## Introduction
 
@@ -44,7 +44,7 @@ them seamlessly into a `Spectra`-based data analysis workflow.
 
 This concept is an extension of the of *in-memory* and *on-disk* data
 representations from the
-*[MSnbase](https://bioconductor.org/packages/3.24/MSnbase)* package
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* package
 (Gatto et al. 2020).
 
 ### Conventions and definitions
@@ -82,13 +82,13 @@ General conventions for MS data of a `Spectra` are:
   spectra variables, but not the peaks data (i.e. the m/z and intensity
   values). Also, backends for purely read-only resources could extend
   the `MsBackendCached` from the
-  *[Spectra](https://bioconductor.org/packages/3.24/Spectra)* package to
+  *[Spectra](https://bioconductor.org/packages/3.25/Spectra)* package to
   enable support for modifying (or adding) spectra variables. Any
   changes to spectra variables will be internally cached by the
   `MsBackendCached` without the need of them being propagating to the
   underlying data resource (see for example the `MsBackendMassbankSql`
   from the
-  *[MsBackendMassbank](https://bioconductor.org/packages/3.24/MsBackendMassbank)*
+  *[MsBackendMassbank](https://bioconductor.org/packages/3.25/MsBackendMassbank)*
   package).
 
 ### Notes on parallel processing
@@ -209,7 +209,7 @@ Note that a *backend* class does not necessarily need to contain all the
 data like the one from our example. Backends such as the `MsBackendMzR`
 for example retrieve the data on the fly from the raw MS data files or
 the `MsBackendSql` from the
-*[MsBackendSql](https://bioconductor.org/packages/3.24/MsBackendSql)* a
+*[MsBackendSql](https://bioconductor.org/packages/3.25/MsBackendSql)* a
 SQL database.
 
 ### Required methods
@@ -226,7 +226,7 @@ The
 [`spectraData()`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)
 method should return the **full** spectra data within a backend as a
 `DataFrame` object (defined in the
-*[S4Vectors](https://bioconductor.org/packages/3.24/S4Vectors)*
+*[S4Vectors](https://bioconductor.org/packages/3.25/S4Vectors)*
 package). The second parameter `columns` allows to define the names of
 the spectra variables that should be returned in the `DataFrame`. Each
 row in this data frame should represent one spectrum, each column a
@@ -534,12 +534,12 @@ case. The
 method of the `MsBackendMzR` backend takes for example the file names of
 the raw mzML, mzXML or CDF files as input and initializes the backend by
 importing part of the data from these. Also the backends defined by the
-*[MsBackendMgf](https://bioconductor.org/packages/3.24/MsBackendMgf)* or
+*[MsBackendMgf](https://bioconductor.org/packages/3.25/MsBackendMgf)* or
 `r Biocpkg("MsBackendMsp")` packages work in the same way and thus allow
 to import MS data from these specific file formats. The
 [`backendInitialize()`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)
 method of the backend defined in the
-*[MsBackendSql](https://bioconductor.org/packages/3.24/MsBackendSql)* on
+*[MsBackendSql](https://bioconductor.org/packages/3.25/MsBackendSql)* on
 the other hand takes only the connection to a database containing the
 data as input and performs some sanity checks on the data but does not
 load the data into the backend. Any subsequent data access is handled by
@@ -943,7 +943,7 @@ might even extend the `MsBackendCached` backend defined in the `Spectra`
 package that provides a mechanism to cache (spectra variable) data in a
 `data.frame` within the object. The `MsBackendMassbankSql` implemented
 in the
-*[MsBackendMassbank](https://bioconductor.org/packages/3.24/MsBackendMassbank)*
+*[MsBackendMassbank](https://bioconductor.org/packages/3.25/MsBackendMassbank)*
 package extends for example this backend and thus allows modifying some
 spectra variables without changing the original data in the MassBank SQL
 database.
@@ -1885,7 +1885,7 @@ don’t necessary have to. This method will be called by the
 `reset,Spectra` method and is supposed to restore the data to its
 original state. The default implementation for `MsBackend` shown below
 simply returns the backend as-is. The `MsBackendSql` backend from the
-*[MsBackendSql](https://bioconductor.org/packages/3.24/MsBackendSql)*
+*[MsBackendSql](https://bioconductor.org/packages/3.25/MsBackendSql)*
 package in contrast re-initializes the data using the data from the
 database.
 
@@ -1923,7 +1923,7 @@ backend is shown below.
 `}``)`
 
 See alternatively also the
-*[MsBackendMgf](https://bioconductor.org/packages/3.24/MsBackendMgf)*
+*[MsBackendMgf](https://bioconductor.org/packages/3.25/MsBackendMgf)*
 package for an implementation for the `MsBackendMgf` backend.
 
 #### `rtime()`
@@ -2222,6 +2222,10 @@ below.
     ## 
     ##     bin, entropy, smooth
 
+    ## The following object is masked from 'package:BiocGenerics':
+    ## 
+    ##     group
+
     ## The following object is masked from 'package:stats':
     ## 
     ##     smooth
@@ -2351,9 +2355,9 @@ would need to be implemented for the new class: this new
 would then call the code to import the data from the new file format and
 store it within the available slots of the `MsBackendMemory` object.
 Examples would be the backends provided by the
-*[MsBackendMgf](https://bioconductor.org/packages/3.24/MsBackendMgf)*
+*[MsBackendMgf](https://bioconductor.org/packages/3.25/MsBackendMgf)*
 and
-*[MsBackendMsp](https://bioconductor.org/packages/3.24/MsBackendMsp)*
+*[MsBackendMsp](https://bioconductor.org/packages/3.25/MsBackendMsp)*
 classes.
 
 ## Testing the validity of the backend
@@ -2375,13 +2379,13 @@ the current workspace (which in our case is an instance of our
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R Under development (unstable) (2026-12-03 r91024)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -2399,23 +2403,23 @@ the current workspace (which in our case is an instance of our
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] MsCoreUtils_1.24.0  IRanges_2.46.0      Spectra_1.23.7     
-    ## [4] BiocParallel_1.46.0 S4Vectors_0.50.3    BiocGenerics_0.58.1
-    ## [7] generics_0.1.4      BiocStyle_2.40.0   
+    ## [1] MsCoreUtils_1.26.0  IRanges_2.48.0      Spectra_1.25.1     
+    ## [4] BiocParallel_1.48.0 S4Vectors_0.52.1    BiocGenerics_0.60.1
+    ## [7] generics_0.1.4      BiocStyle_2.42.0   
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] jsonlite_2.0.0         compiler_4.6.1         BiocManager_1.30.27   
-    ##  [4] parallel_4.6.1         cluster_2.1.8.3        jquerylib_0.1.4       
-    ##  [7] systemfonts_1.3.2      textshaping_1.0.5      yaml_2.3.12           
-    ## [10] fastmap_1.2.0          R6_2.6.1               ProtGenerics_1.44.0   
+    ##  [1] jsonlite_2.0.0         compiler_4.7.0         BiocManager_1.30.27   
+    ##  [4] parallel_4.7.0         cluster_2.1.8.3        jquerylib_0.1.4       
+    ##  [7] systemfonts_1.3.5      textshaping_1.1.0      yaml_2.3.12           
+    ## [10] fastmap_1.2.0          R6_2.6.1               ProtGenerics_1.46.0   
     ## [13] knitr_1.52             htmlwidgets_1.6.4      MASS_7.3-66           
     ## [16] bookdown_0.48          desc_1.4.3             bslib_0.12.0          
-    ## [19] rlang_1.3.0            cachem_1.1.0           xfun_0.62             
-    ## [22] fs_2.1.0               sass_0.4.10            otel_0.2.0            
+    ## [19] rlang_1.3.0            cachem_1.1.0           xfun_0.63             
+    ## [22] fs_2.1.0               sass_0.5.0             otel_0.3.0            
     ## [25] cli_3.6.6              pkgdown_2.2.1.9000     digest_0.6.39         
-    ## [28] MetaboCoreUtils_1.20.1 lifecycle_1.0.5        clue_0.3-68           
+    ## [28] MetaboCoreUtils_1.22.0 lifecycle_1.0.5        clue_0.3-68           
     ## [31] data.table_1.18.6.1    evaluate_1.0.5         codetools_0.2-20      
-    ## [34] ragg_1.5.2             rmarkdown_2.32         tools_4.6.1           
+    ## [34] ragg_1.5.2             rmarkdown_2.32         tools_4.7.0           
     ## [37] htmltools_0.5.9
 
 ## References

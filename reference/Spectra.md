@@ -391,6 +391,7 @@ data
 ## backend. Example mzML files are provided by the *MsDataHub* package.
 sciex_file <- c(MsDataHub::X20171016_POOL_POS_1_105.134.mzML(),
                 MsDataHub::X20171016_POOL_POS_3_105.134.mzML())
+#> Warning: replacing previous import ‘BiocGenerics::version’ by ‘BiocManager::version’ when loading ‘AnnotationHub’
 #> 
 #> see ?MsDataHub and browseVignettes('MsDataHub') for documentation
 #> downloading 1 resources
@@ -421,8 +422,8 @@ sciex
 #>  ... 34 more variables/columns.
 #> 
 #> file(s):
-#> 2bc3205cbe9c_7859
-#> 2bc32d366619_7860
+#> 4c6560bf22c9_7859
+#> 4c6511a5aaef_7860
 
 
 ##  --------  CHANGING DATA REPRESENTATIONS  --------
@@ -448,7 +449,7 @@ sciex_im
 #> 1862         1   259.752       931
 #>  ... 34 more variables/columns.
 #> Processing:
-#>  Switch backend from MsBackendMzR to MsBackendMemory [Fri Oct 30 13:04:52 2026] 
+#>  Switch backend from MsBackendMzR to MsBackendMemory [Wed Dec  9 06:59:56 2026] 
 
 ## The `MsBackendMemory()` supports the `setBackend()` method:
 supportsSetBackend(MsBackendMemory())
@@ -476,30 +477,30 @@ head(dataStorage(sciex_im))
 ## While objects that use an on-disk backend will list the files where the
 ## data is stored.
 head(dataStorage(sciex))
-#> [1] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [2] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [3] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [4] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [5] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [6] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [2] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [3] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [4] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [5] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [6] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
 
 ## The spectra variable `dataOrigin` returns for each spectrum the *origin*
 ## of the data. If the data is read from e.g. mzML files, this will be the
 ## original mzML file name:
 head(dataOrigin(sciex))
-#> [1] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [2] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [3] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [4] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [5] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [6] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [2] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [3] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [4] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [5] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [6] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
 head(dataOrigin(sciex_im))
-#> [1] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [2] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [3] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [4] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [5] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
-#> [6] "/github/home/.cache/R/ExperimentHub/2bc3205cbe9c_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [2] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [3] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [4] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [5] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [6] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
 
 
 ##  -------- DATA EXPORT  --------
@@ -522,8 +523,8 @@ readLines(fl, n = 6)
 #> [2] "<indexedmzML xmlns=\"http://psi.hupo.org/ms/mzml\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://psi.hupo.org/ms/mzml http://psidev.info/files/ms/mzML/xsd/mzML1.1.2_idx.xsd\">"                 
 #> [3] "  <mzML xmlns=\"http://psi.hupo.org/ms/mzml\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://psi.hupo.org/ms/mzml http://psidev.info/files/ms/mzML/xsd/mzML1.1.0.xsd\" id=\"\" version=\"1.1.0\">"
 #> [4] "    <cvList count=\"2\">"                                                                                                                                                                                                              
-#> [5] "      <cv id=\"MS\" fullName=\"Proteomics Standards Initiative Mass Spectrometry Ontology\" version=\"4.1.197\" URI=\"https://raw.githubusercontent.com/HUPO-PSI/psi-ms-CV/master/psi-ms.obo\"/>"                                      
-#> [6] "      <cv id=\"UO\" fullName=\"Unit Ontology\" version=\"09:04:2014\" URI=\"https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/master/unit.obo\"/>"                                                           
+#> [5] "      <cv id=\"MS\" fullName=\"Proteomics Standards Initiative Mass Spectrometry Ontology\" version=\"4.2.14\" URI=\"https://raw.githubusercontent.com/HUPO-PSI/psi-ms-CV/master/psi-ms.obo\"/>"                                       
+#> [6] "      <cv id=\"UO\" fullName=\"Unit Ontology\" version=\"releases/2026-10-12\" URI=\"https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/master/uo.obo\"/>"                                                    
 
 ## If only a single file name is provided, all spectra are exported to that
 ## file. To export data with the `MsBackendMzR` backend to different files, a

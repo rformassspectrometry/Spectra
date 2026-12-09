@@ -1,7 +1,7 @@
 # Description and usage of Spectra objects
 
 **Package**:
-*[Spectra](https://bioconductor.org/packages/3.24/Spectra)*\
+*[Spectra](https://bioconductor.org/packages/3.25/Spectra)*\
 **Authors**: RforMassSpectrometry Package Maintainer \[cre\], Laurent
 Gatto \[aut\] (ORCID: <https://orcid.org/0000-0002-1520-2268>), Johannes
 Rainer \[aut\] (ORCID: <https://orcid.org/0000-0002-6977-7147>),
@@ -13,12 +13,12 @@ Garcia-Aloy \[ctb\] (ORCID: <https://orcid.org/0000-0002-1330-6610>),
 Guillaume Deflandre \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-1257-2416>), Ahlam Mentag \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-5438-7067>)\
-**Last modified:** 2026-10-30 12:51:43.782394\
-**Compiled**: Fri Oct 30 13:07:55 2026
+**Last modified:** 2026-12-09 06:45:39.59153\
+**Compiled**: Wed Dec 9 07:01:52 2026
 
 ## Introduction
 
-The *[Spectra](https://bioconductor.org/packages/3.24/Spectra)* package
+The *[Spectra](https://bioconductor.org/packages/3.25/Spectra)* package
 provides a scalable and flexible infrastructure to represent, retrieve
 and handle mass spectrometry (MS) data (Rainer et al. 2027). The
 `Spectra` object provides the user with a single standardized interface
@@ -144,7 +144,7 @@ Alternatively, it is possible to import spectra data from mass
 spectrometry raw files in mzML/mzXML or CDF format. Below we create a
 `Spectra` object from two mzML files and define to use a `MsBackendMzR`
 backend to *store* the data (note that this requires the
-*[mzR](https://bioconductor.org/packages/3.24/mzR)* package to be
+*[mzR](https://bioconductor.org/packages/3.25/mzR)* package to be
 installed). This backend, specifically designed for raw MS data, keeps
 only a subset of spectra variables in memory while reading the m/z and
 intensity values from the original data files only on demand. See
@@ -156,7 +156,12 @@ properties.
 `#' define the file names of the data to import; data provided through`\
 `#' the MsDataHub package`\
 `fls`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``MsDataHub``::`[`X20171016_POOL_POS_1_105.134.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html)`(``)``,`\
-`         ``MsDataHub``::`[`X20171016_POOL_POS_3_105.134.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html)`(``)``)`\
+`         ``MsDataHub``::`[`X20171016_POOL_POS_3_105.134.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html)`(``)``)`
+
+    ## Warning: replacing previous import 'BiocGenerics::version' by
+    ## 'BiocManager::version' when loading 'AnnotationHub'
+
+\
 `sps_sciex`` ``<-`` `[`Spectra`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``fls``, source ``=`` `[`MsBackendMzR`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``)`\
 `sps_sciex`
 
@@ -177,8 +182,8 @@ properties.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 2bc3205cbe9c_7859
-    ## 2bc32d366619_7860
+    ## 4c6560bf22c9_7859
+    ## 4c6511a5aaef_7860
 
 Note that we disabled any parallel processing using the
 `register(SerialParam())` call. Many functions for `Spectra` objects
@@ -415,8 +420,8 @@ data from mzML files, in contrast, returns the originating file names:
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataOrigin`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_sciex``)``)``)`
 
-    ## [1] "2bc3205cbe9c_7859" "2bc3205cbe9c_7859" "2bc3205cbe9c_7859"
-    ## [4] "2bc3205cbe9c_7859" "2bc3205cbe9c_7859" "2bc3205cbe9c_7859"
+    ## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
+    ## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
 
 The current data storage location of a spectrum can be retrieved with
 the `dataStorage` variable, which will return an arbitrary string for
@@ -431,8 +436,8 @@ stored for on-disk backends:
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataStorage`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_sciex``)``)``)`
 
-    ## [1] "2bc3205cbe9c_7859" "2bc3205cbe9c_7859" "2bc3205cbe9c_7859"
-    ## [4] "2bc3205cbe9c_7859" "2bc3205cbe9c_7859" "2bc3205cbe9c_7859"
+    ## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
+    ## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
 
 Certain backends (such as the `MsBackendMemory` and
 `MsBackendDataFrame`) support also additional peaks variables. At
@@ -758,7 +763,7 @@ perform the filtering above with `[` -based subsetting.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 2bc32d366619_7860
+    ## 4c6511a5aaef_7860
 
 The equivalent using filter function is shown below, with the added
 benefit that the filtering is recorded in the processing slot.
@@ -785,10 +790,10 @@ benefit that the filtering is recorded in the processing slot.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 2bc32d366619_7860
+    ## 4c6511a5aaef_7860
     ## Processing:
-    ##  Filter: select data origin(s) /github/home/.cache/R/ExperimentHub/2bc32d366619_7860 [Fri Oct 30 13:08:03 2026]
-    ##  Filter: select retention time [175..189] on MS level(s)  [Fri Oct 30 13:08:03 2026]
+    ##  Filter: select data origin(s) /github/home/.cache/R/ExperimentHub/4c6511a5aaef_7860 [Wed Dec  9 07:01:59 2026]
+    ##  Filter: select retention time [175..189] on MS level(s)  [Wed Dec  9 07:01:59 2026]
 
 Note that the use of the filter functions might be more efficient for
 some backends, depending on their implementation, (e.g. database-based
@@ -829,7 +834,7 @@ Next we combine the two objects.
     ## 4         2        NA        NA
     ##  ... 20 more variables/columns.
     ## Processing:
-    ##  Merge 2 Spectra into one [Fri Oct 30 13:08:03 2026]
+    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
 
 The resulting object contains now the data for all 4 MS2 spectra and an
 union of all spectra variables from both objects.
@@ -966,9 +971,9 @@ queue*).
     ##  ... 20 more variables/columns.
     ## Lazy evaluation queue: 2 processing step(s)
     ## Processing:
-    ##  Merge 2 Spectra into one [Fri Oct 30 13:08:03 2026]
-    ##  Signal <= 10 in MS level(s) 2 set to 0 [Fri Oct 30 13:08:03 2026]
-    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Fri Oct 30 13:08:04 2026]
+    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
+    ##  Signal <= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]
+    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]
 
 It is possible to add also custom functions to the processing queue of a
 `Spectra` object. Such a function must take a peaks matrix as its first
@@ -1001,9 +1006,9 @@ each peak by a value which can be passed with argument `y`.
     ##  ... 20 more variables/columns.
     ## Lazy evaluation queue: 3 processing step(s)
     ## Processing:
-    ##  Merge 2 Spectra into one [Fri Oct 30 13:08:03 2026]
-    ##  Signal <= 10 in MS level(s) 2 set to 0 [Fri Oct 30 13:08:03 2026]
-    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Fri Oct 30 13:08:04 2026]
+    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
+    ##  Signal <= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]
+    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]
 
 Object `sps_2` has now 3 processing steps in its lazy evaluation queue.
 Calling
@@ -1153,7 +1158,7 @@ m/z of a spectrum. Below we define such a function that takes the peaks
 matrix and the precursor m/z as input and evaluates with the
 [`closest()`](https://rdrr.io/pkg/MsCoreUtils/man/matching.html)
 function from the
-*[MsCoreUtils](https://bioconductor.org/packages/3.24/MsCoreUtils)*
+*[MsCoreUtils](https://bioconductor.org/packages/3.25/MsCoreUtils)*
 whether the spectrum contains peaks with an m/z value matching the one
 of the precursor (given `tolerance` and `ppm`). The returned peaks
 matrix contains all peaks except those matching the precursor m/z.
@@ -1167,6 +1172,10 @@ matrix contains all peaks except those matching the precursor m/z.
     ## The following objects are masked from 'package:Spectra':
     ## 
     ##     bin, entropy, smooth
+
+    ## The following object is masked from 'package:BiocGenerics':
+    ## 
+    ##     group
 
     ## The following object is masked from 'package:stats':
     ## 
@@ -1325,9 +1334,9 @@ of the `sps_rep` object persistent.
     ## 4         2        NA        NA
     ##  ... 20 more variables/columns.
     ## Processing:
-    ##  Merge 2 Spectra into one [Fri Oct 30 13:08:03 2026]
-    ##  Signal <= 10 in MS level(s) 2 set to 0 [Fri Oct 30 13:08:03 2026]
-    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Fri Oct 30 13:08:04 2026]
+    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
+    ##  Signal <= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]
+    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]
     ##  ...1 more processings. Use 'processingLog' to list all.
 
 Before
@@ -1631,7 +1640,7 @@ compared spectra are returned. The result is then a 3-dimensional
 The above similarity was calculated with the default (normalized)
 dot-product, but also other similarity scores can be used instead.
 Either one of the other metrics provided by the
-*[MsCoreUtils](https://bioconductor.org/packages/3.24/MsCoreUtils)*
+*[MsCoreUtils](https://bioconductor.org/packages/3.25/MsCoreUtils)*
 could be used (see
 [`?MsCoreUtils::distance`](https://rdrr.io/pkg/MsCoreUtils/man/distance.html)
 for a list of available options) or any other external or user-provided
@@ -1785,7 +1794,7 @@ for additional supported parameters).
 `fl`` ``<-`` `[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)`\
 [`export`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``sps``, `[`MsBackendMzR`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``, file ``=`` ``fl``)`
 
-    ## Writing file file2ef55cd905fd...OK
+    ## Writing file file4f986854cf26...OK
 
 To evaluate which of the spectra variables were exported, we load the
 exported data again and identify spectra variables in the original file
@@ -1811,8 +1820,8 @@ the number of spectra). As an example we export below the spectrum 1 and
 `fls`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)``, `[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)``)`\
 [`export`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``sps``, `[`MsBackendMzR`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``, file ``=`` ``fls``[`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``, ``1``, ``2``)``]``)`
 
-    ## Writing file file2ef517681be3...OK
-    ## Writing file file2ef5122b6d4b...OK
+    ## Writing file file4f981b3a9ea...OK
+    ## Writing file file4f9870b3b969...OK
 
 A more realistic use case for mzML export would be to export MS data
 after processing, such as smoothing (using the
@@ -1858,7 +1867,7 @@ backend.
     ## 1862         1   259.752       931
     ##  ... 34 more variables/columns.
     ## Processing:
-    ##  Switch backend from MsBackendMzR to MsBackendMemory [Fri Oct 30 13:08:09 2026]
+    ##  Switch backend from MsBackendMzR to MsBackendMemory [Wed Dec  9 07:02:03 2026]
 
 With the call the full peak data was imported from the original mzML
 files into the object. This has obviously an impact on the object’s
@@ -1880,8 +1889,8 @@ still keeps the information about the originating files:
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataOrigin`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_sciex``)``)``)`
 
-    ## [1] "2bc3205cbe9c_7859" "2bc3205cbe9c_7859" "2bc3205cbe9c_7859"
-    ## [4] "2bc3205cbe9c_7859" "2bc3205cbe9c_7859" "2bc3205cbe9c_7859"
+    ## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
+    ## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
 
 ## Backends
 
@@ -1908,7 +1917,7 @@ base `MsBackend` class could be used instead. The default backends are:
 
 - `MsBackendMzR`: this backend keeps only general spectra variables in
   memory and relies on the
-  *[mzR](https://bioconductor.org/packages/3.24/mzR)* package to read
+  *[mzR](https://bioconductor.org/packages/3.25/mzR)* package to read
   mass peaks (m/z and intensity values) from the original MS files
   on-demand.
 
@@ -1933,18 +1942,23 @@ parameter allows us to specify the storage location of the HDF5 file.
     ## loading from cache
 
 \
-`sps_tmt`` ``<-`` `[`Spectra`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``fl``, backend ``=`` `[`MsBackendHdf5Peaks`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``, hdf5path ``=`` `[`tempdir`](https://rdrr.io/r/base/tempfile.html)`(``)``)`\
+`sps_tmt`` ``<-`` `[`Spectra`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``fl``, backend ``=`` `[`MsBackendHdf5Peaks`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``, hdf5path ``=`` `[`tempdir`](https://rdrr.io/r/base/tempfile.html)`(``)``)`
+
+    ## Warning in h5writeDataset.array(...): Dataset already exists. Arguments `size`,
+    ## `variableLengthString`, `encoding`, and `level` are ignored.
+
+\
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataStorage`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_tmt``)``)``)`
 
-    ## [1] "2bc357ce8dbb_7858.h5" "2bc357ce8dbb_7858.h5" "2bc357ce8dbb_7858.h5"
-    ## [4] "2bc357ce8dbb_7858.h5" "2bc357ce8dbb_7858.h5" "2bc357ce8dbb_7858.h5"
+    ## [1] "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5"
+    ## [4] "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5"
 
 A (possibly incomplete) list of R packages providing additional backends
 that add support for additional data types or storage options is
 provided below:
 
 - `MsBackendCompDb` (package
-  *[CompoundDb](https://bioconductor.org/packages/3.24/CompoundDb)*):
+  *[CompoundDb](https://bioconductor.org/packages/3.25/CompoundDb)*):
   provides access to spectra data (spectra and peaks variables) from a
   *CompDb* database. Has a small memory footprint because all data
   (except precursor m/z values) are retrieved on-the-fly from the
@@ -1957,32 +1971,32 @@ provided below:
   data, after import, in memory.
 
 - `MsBackendMassbank` (package
-  *[MsBackendMassbank](https://bioconductor.org/packages/3.24/MsBackendMassbank)*):
+  *[MsBackendMassbank](https://bioconductor.org/packages/3.25/MsBackendMassbank)*):
   allows to import/export data in MassBank text file format. Extends the
   `MsBackendDataFrame` and keeps thus all data, after import, in memory.
 
 - `MsBackendMassbankSql` (package
-  *[MsBackendMassbank](https://bioconductor.org/packages/3.24/MsBackendMassbank)*):
+  *[MsBackendMassbank](https://bioconductor.org/packages/3.25/MsBackendMassbank)*):
   allows to directly connect to a MassBank SQL database to retrieve all
   MS data and variables. Has a minimal memory footprint because all data
   is retrieved on-the-fly from the SQL database.
 
 - `MsBackendMassIVE` (package
-  *[MsBackendMassIVE](https://bioconductor.org/packages/3.24/MsBackendMassIVE)*):
+  *[MsBackendMassIVE](https://bioconductor.org/packages/3.25/MsBackendMassIVE)*):
   retrieves and caches MS data files from the MassIVE repository.
 
 - `MsBackendMetaboLights` (package
-  *[MsBackendMetaboLights](https://bioconductor.org/packages/3.24/MsBackendMetaboLights)*):
+  *[MsBackendMetaboLights](https://bioconductor.org/packages/3.25/MsBackendMetaboLights)*):
   retrieves and caches MS data files from the public MetaboLights data
   repository.
 
 - `MsBackendMetabolomicsWorkbench` (package
-  *[MsBackendMetabolomicsWorkbench](https://bioconductor.org/packages/3.24/MsBackendMetabolomicsWorkbench)*):
+  *[MsBackendMetabolomicsWorkbench](https://bioconductor.org/packages/3.25/MsBackendMetabolomicsWorkbench)*):
   retrieves and caches MS data files from the MetabolomicsWorkbench
   repository.
 
 - `MsBackendMgf`: (package
-  *[MsBackendMgf](https://bioconductor.org/packages/3.24/MsBackendMgf)*):
+  *[MsBackendMgf](https://bioconductor.org/packages/3.25/MsBackendMgf)*):
   support for import/export of mass spectrometry files in mascot generic
   format (MGF).
 
@@ -1991,32 +2005,32 @@ provided below:
   stores and retrieves MS data from a MongoDB noSQL database.
 
 - `MsBackendMsp`: (package
-  *[MsBackendMsp](https://bioconductor.org/packages/3.24/MsBackendMsp)*):
+  *[MsBackendMsp](https://bioconductor.org/packages/3.25/MsBackendMsp)*):
   allows to import/export data in NIST MSP format. Extends the
   `MsBackendDataFrame` and keeps thus all data, after import, in memory.
 
 - `MsBackendOfflineSql` (package
-  *[MsBackendSQL](https://bioconductor.org/packages/3.24/MsBackendSQL)*):
+  *[MsBackendSQL](https://bioconductor.org/packages/3.25/MsBackendSQL)*):
   stores all MS data in a SQL database and has thus a minimal memory
   footprint. Does, in contrast to `MsBackendSql`, not keep an active SQL
   database connection and can thus support parallel processing.
 
 - `MsBackendParquet`: (package
-  *[MsBackendParquet](https://bioconductor.org/packages/3.24/MsBackendParquet)*):
+  *[MsBackendParquet](https://bioconductor.org/packages/3.25/MsBackendParquet)*):
   stores and accesses MS data in parquet files. This backend, similar to
   the `MsBackendSql` below, has a very minimal memory footprint and is
   particularly useful for very large data sets.
 
 - `MsBackendRawFileReader` (package
-  *[MsBackendRawFileReader](https://bioconductor.org/packages/3.24/MsBackendRawFileReader)*):
+  *[MsBackendRawFileReader](https://bioconductor.org/packages/3.25/MsBackendRawFileReader)*):
   implements a backend for reading MS data from Thermo Fisher
   Scientific’s raw data files using the manufacturer’s NewRawFileReader
   .Net libraries. The package generalizes the functionality introduced
-  by the *[rawrr](https://bioconductor.org/packages/3.24/rawrr)*
+  by the *[rawrr](https://bioconductor.org/packages/3.25/rawrr)*
   package, see also (Kockmann and Panse 2021).
 
 - `MsBackendSql` (package
-  *[MsBackendSql](https://bioconductor.org/packages/3.24/MsBackendSql)*):
+  *[MsBackendSql](https://bioconductor.org/packages/3.25/MsBackendSql)*):
   stores all MS data in a SQL database and has thus a minimal memory
   footprint.
 
@@ -2119,13 +2133,13 @@ computer.
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R Under development (unstable) (2026-12-03 r91024)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -2143,38 +2157,38 @@ computer.
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] msentropy_0.1.4     Rcpp_1.1.2          MsCoreUtils_1.24.0 
-    ##  [4] MsDataHub_1.12.1    Spectra_1.23.7      BiocParallel_1.46.0
-    ##  [7] S4Vectors_0.50.3    BiocGenerics_0.58.1 generics_0.1.4     
-    ## [10] BiocStyle_2.40.0   
+    ##  [1] msentropy_0.1.4     Rcpp_1.1.2          MsCoreUtils_1.26.0 
+    ##  [4] MsDataHub_1.14.0    Spectra_1.25.1      BiocParallel_1.48.0
+    ##  [7] S4Vectors_0.52.1    BiocGenerics_0.60.1 generics_0.1.4     
+    ## [10] BiocStyle_2.42.0   
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] KEGGREST_1.52.2        xfun_0.62              bslib_0.12.0          
-    ##  [4] httr2_1.3.0            htmlwidgets_1.6.4      rhdf5_2.56.1          
-    ##  [7] Biobase_2.72.0         rhdf5filters_1.24.1    vctrs_0.7.3           
-    ## [10] tools_4.6.1            curl_8.1.0             parallel_4.6.1        
-    ## [13] tibble_3.3.1           AnnotationDbi_1.74.0   RSQLite_3.53.3        
-    ## [16] cluster_2.1.8.3        blob_1.3.0             pkgconfig_2.0.3       
-    ## [19] data.table_1.18.6.1    dbplyr_2.6.0           desc_1.4.3            
-    ## [22] lifecycle_1.0.5        compiler_4.6.1         Biostrings_2.80.2     
-    ## [25] textshaping_1.0.5      Seqinfo_1.2.0          codetools_0.2-20      
-    ## [28] ncdf4_1.24             clue_0.3-68            htmltools_0.5.9       
-    ## [31] sass_0.4.10            yaml_2.3.12            crayon_1.5.3          
-    ## [34] pkgdown_2.2.1.9000     pillar_1.11.1          jquerylib_0.1.4       
-    ## [37] MASS_7.3-66            cachem_1.1.0           MetaboCoreUtils_1.20.1
-    ## [40] ExperimentHub_3.2.2    AnnotationHub_4.2.2    tidyselect_1.2.1      
-    ## [43] digest_0.6.39          purrr_1.2.2            dplyr_1.2.1           
-    ## [46] bookdown_0.48          BiocVersion_3.24.0     fastmap_1.2.0         
-    ## [49] cli_3.6.6              magrittr_2.0.5         withr_3.0.3           
-    ## [52] filelock_1.0.3         rappdirs_0.3.4         bit64_4.8.6           
-    ## [55] XVector_0.52.0         httr_1.4.9             rmarkdown_2.32        
-    ## [58] bit_4.6.0              otel_0.2.0             png_0.1-9             
-    ## [61] ragg_1.5.2             memoise_2.0.1          evaluate_1.0.5        
-    ## [64] knitr_1.52             IRanges_2.46.0         BiocFileCache_3.2.0   
-    ## [67] rlang_1.3.0            glue_1.8.1             DBI_1.3.0             
-    ## [70] mzR_2.46.0             BiocManager_1.30.27    jsonlite_2.0.0        
-    ## [73] Rhdf5lib_2.0.0         R6_2.6.1               systemfonts_1.3.2     
-    ## [76] fs_2.1.0               ProtGenerics_1.44.0
+    ##  [1] KEGGREST_1.54.0        xfun_0.63              bslib_0.12.0          
+    ##  [4] httr2_1.3.0            htmlwidgets_1.6.4      rhdf5_2.58.1          
+    ##  [7] Biobase_2.74.1         rhdf5filters_1.26.0    vctrs_0.7.3           
+    ## [10] tools_4.7.0            curl_8.2.0             parallel_4.7.0        
+    ## [13] tibble_3.3.1           AnnotationDbi_1.76.1   RSQLite_3.54.1        
+    ## [16] cluster_2.1.8.3        blob_1.3.0             BiocBaseUtils_1.16.0  
+    ## [19] pkgconfig_2.0.3        data.table_1.18.6.1    dbplyr_2.6.0          
+    ## [22] desc_1.4.3             lifecycle_1.0.5        compiler_4.7.0        
+    ## [25] Biostrings_2.82.0      textshaping_1.1.0      Seqinfo_1.4.0         
+    ## [28] codetools_0.2-20       ncdf4_1.24             clue_0.3-68           
+    ## [31] htmltools_0.5.9        sass_0.5.0             yaml_2.3.12           
+    ## [34] crayon_1.5.3           pkgdown_2.2.1.9000     pillar_1.11.1         
+    ## [37] jquerylib_0.1.4        MASS_7.3-66            cachem_1.1.0          
+    ## [40] MetaboCoreUtils_1.22.0 ExperimentHub_3.4.0    AnnotationHub_4.4.0   
+    ## [43] tidyselect_1.2.1       digest_0.6.39          purrr_1.2.2           
+    ## [46] dplyr_1.2.1            bookdown_0.48          BiocVersion_3.25.1    
+    ## [49] fastmap_1.2.0          cli_3.6.6              magrittr_2.0.5        
+    ## [52] withr_3.0.3            filelock_1.0.3         rappdirs_0.3.4        
+    ## [55] bit64_4.8.6            XVector_0.54.0         httr_1.4.9            
+    ## [58] rmarkdown_2.32         bit_4.6.0              otel_0.3.0            
+    ## [61] png_0.1-9              ragg_1.5.2             memoise_2.0.1         
+    ## [64] evaluate_1.0.5         knitr_1.52             IRanges_2.48.0        
+    ## [67] BiocFileCache_3.4.0    rlang_1.3.0            glue_1.8.1            
+    ## [70] DBI_1.4.0              mzR_2.48.0             BiocManager_1.30.27   
+    ## [73] jsonlite_2.0.0         Rhdf5lib_2.2.0         R6_2.6.1              
+    ## [76] systemfonts_1.3.5      fs_2.1.0               ProtGenerics_1.46.0
 
 ## References
 

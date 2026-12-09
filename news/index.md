@@ -1,5 +1,16 @@
 # Changelog
 
+## Spectra 1.25
+
+### Changes in 1.25.1
+
+- Update tests from the `MsBackend` test suite to support/accept
+  [`peaksData()`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)
+  to return also a `list` of `data.frame` (issue
+  [\#392](https://github.com/rformassspectrometry/Spectra/issues/392)).
+- Add additional tests simulating additional (non-numeric) peaks
+  variables.
+
 ## Spectra 1.23
 
 ### Changes in 1.23.7

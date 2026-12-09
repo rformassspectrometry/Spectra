@@ -44,7 +44,7 @@ filterNoisePeaks(
 - minPeakCount:
 
   `integer(1)` with the minimal required number of peaks of a spectrum
-  to apply the filter.
+  to apply the filter. Defaults to `minPeakCount = 30`.
 
 - intensityQuantile:
 
@@ -82,13 +82,13 @@ The original, unfiltered spectrum is returned otherwise.
 For `method = "uniform_intensity`": the method fits (robustly) a linear
 model explaining the peak intensity by the rank of the peak (in the
 intensity-ordered peak list) for peaks with an intensity below the
-`intensityQuantile` intensity quantile. Peaks are retained if their
-measured intensity is considerably larger than the expected intensity
-following the background distribution (i.e., larger than 3 times the
-standard deviation of the noise model residuals). True fragment peaks
-are thus required to have intensities larger than expected from the
-(uniform) background distribution. See examples below for a graphical
-illustration of the approach.
+`intensityQuantile` (by default the 75% quantile). Peaks are retained if
+their measured intensity is considerably larger than the expected
+intensity following the background distribution (i.e., larger than 3
+times the standard deviation of the noise model residuals). *True*
+fragment peaks are thus required to have intensities larger than
+expected from the (uniform) background distribution. See examples below
+for a graphical illustration of the approach.
 
 The implementation of this method based on the original function from
 (Dalla Valle 2025). Source code available
