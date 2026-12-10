@@ -799,6 +799,20 @@ test_that(".peaks_filter_uniform_intensity_noise works", {
         mz = abs(rnorm(44, mean = 20, sd = 10)),
         intensity = c(runif(44, min = 10, max = 30)))
 
+    ## skip filtering if less than 3 data points
+    tmp <- cbind(mz = c(12.2, 32.4, 323.45, 434.2),
+                 intensity = c(123.2, 132.3, 133.3, 13.4))
+    res <- .peaks_filter_uniform_intensity_noise(
+        tmp, intensityQuantile = 0.5, spectrumMsLevel = 2L, minPeakCount = 4)
+    expect_equal(res, tmp)
+
+    tmp <- cbind(mz = c(12.2, 32.4, 323.45, 434.2, 532.1),
+                 intensity = c(123.2, 132.3, 133.3, 13.4, 12342.1))
+
+    res <- .peaks_filter_uniform_intensity_noise(
+        tmp, intensityQuantile = 0.9, spectrumMsLevel = 2L, minPeakCount = 4)
+    expect_equal(res, tmp[5L, , drop = FALSE])
+
     ## Real data.
     tmp <- peaksData(filterMsLevel(sps_dda, 2L))[[271]]
     res <- .peaks_filter_uniform_intensity_noise(tmp, spectrumMsLevel = 2L)
