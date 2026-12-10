@@ -1,5 +1,11 @@
 # Spectra 1.25
 
+## Changes in 1.25.2
+
+- Fix bug in `filterNoisePeaks()` that would not skip fitting the model if less
+  than 3 data points would be available (issue
+  [#394](https://github.com/rformassspectrometry/Spectra/issues/394)).
+
 ## Changes in 1.25.1
 
 - Update tests from the `MsBackend` test suite to support/accept `peaksData()`
