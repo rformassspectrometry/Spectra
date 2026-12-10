@@ -422,8 +422,8 @@ sciex
 #>  ... 34 more variables/columns.
 #> 
 #> file(s):
-#> 4c6560bf22c9_7859
-#> 4c6511a5aaef_7860
+#> 4de77924e921_7859
+#> 4de71ca3bd53_7860
 
 
 ##  --------  CHANGING DATA REPRESENTATIONS  --------
@@ -449,7 +449,7 @@ sciex_im
 #> 1862         1   259.752       931
 #>  ... 34 more variables/columns.
 #> Processing:
-#>  Switch backend from MsBackendMzR to MsBackendMemory [Wed Dec  9 06:59:56 2026] 
+#>  Switch backend from MsBackendMzR to MsBackendMemory [Thu Dec 10 15:13:25 2026] 
 
 ## The `MsBackendMemory()` supports the `setBackend()` method:
 supportsSetBackend(MsBackendMemory())
@@ -477,30 +477,30 @@ head(dataStorage(sciex_im))
 ## While objects that use an on-disk backend will list the files where the
 ## data is stored.
 head(dataStorage(sciex))
-#> [1] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [2] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [3] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [4] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [5] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [6] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [2] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [3] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [4] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [5] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [6] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
 
 ## The spectra variable `dataOrigin` returns for each spectrum the *origin*
 ## of the data. If the data is read from e.g. mzML files, this will be the
 ## original mzML file name:
 head(dataOrigin(sciex))
-#> [1] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [2] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [3] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [4] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [5] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [6] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [2] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [3] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [4] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [5] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [6] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
 head(dataOrigin(sciex_im))
-#> [1] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [2] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [3] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [4] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [5] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
-#> [6] "/github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [2] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [3] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [4] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [5] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
+#> [6] "/github/home/.cache/R/ExperimentHub/4de77924e921_7859"
 
 
 ##  -------- DATA EXPORT  --------

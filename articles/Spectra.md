@@ -13,8 +13,8 @@ Garcia-Aloy \[ctb\] (ORCID: <https://orcid.org/0000-0002-1330-6610>),
 Guillaume Deflandre \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-1257-2416>), Ahlam Mentag \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-5438-7067>)\
-**Last modified:** 2026-12-09 06:45:39.59153\
-**Compiled**: Wed Dec 9 07:01:52 2026
+**Last modified:** 2026-12-10 14:58:29.373965\
+**Compiled**: Thu Dec 10 15:15:19 2026
 
 ## Introduction
 
@@ -182,8 +182,8 @@ properties.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 4c6560bf22c9_7859
-    ## 4c6511a5aaef_7860
+    ## 4de77924e921_7859
+    ## 4de71ca3bd53_7860
 
 Note that we disabled any parallel processing using the
 `register(SerialParam())` call. Many functions for `Spectra` objects
@@ -420,8 +420,8 @@ data from mzML files, in contrast, returns the originating file names:
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataOrigin`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_sciex``)``)``)`
 
-    ## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
-    ## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
+    ## [1] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"
+    ## [4] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"
 
 The current data storage location of a spectrum can be retrieved with
 the `dataStorage` variable, which will return an arbitrary string for
@@ -436,8 +436,8 @@ stored for on-disk backends:
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataStorage`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_sciex``)``)``)`
 
-    ## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
-    ## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
+    ## [1] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"
+    ## [4] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"
 
 Certain backends (such as the `MsBackendMemory` and
 `MsBackendDataFrame`) support also additional peaks variables. At
@@ -763,7 +763,7 @@ perform the filtering above with `[` -based subsetting.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 4c6511a5aaef_7860
+    ## 4de71ca3bd53_7860
 
 The equivalent using filter function is shown below, with the added
 benefit that the filtering is recorded in the processing slot.
@@ -790,10 +790,10 @@ benefit that the filtering is recorded in the processing slot.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 4c6511a5aaef_7860
+    ## 4de71ca3bd53_7860
     ## Processing:
-    ##  Filter: select data origin(s) /github/home/.cache/R/ExperimentHub/4c6511a5aaef_7860 [Wed Dec  9 07:01:59 2026]
-    ##  Filter: select retention time [175..189] on MS level(s)  [Wed Dec  9 07:01:59 2026]
+    ##  Filter: select data origin(s) /github/home/.cache/R/ExperimentHub/4de71ca3bd53_7860 [Thu Dec 10 15:15:25 2026]
+    ##  Filter: select retention time [175..189] on MS level(s)  [Thu Dec 10 15:15:25 2026]
 
 Note that the use of the filter functions might be more efficient for
 some backends, depending on their implementation, (e.g. database-based
@@ -834,7 +834,7 @@ Next we combine the two objects.
     ## 4         2        NA        NA
     ##  ... 20 more variables/columns.
     ## Processing:
-    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
+    ##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]
 
 The resulting object contains now the data for all 4 MS2 spectra and an
 union of all spectra variables from both objects.
@@ -971,9 +971,9 @@ queue*).
     ##  ... 20 more variables/columns.
     ## Lazy evaluation queue: 2 processing step(s)
     ## Processing:
-    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
-    ##  Signal <= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]
-    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]
+    ##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]
+    ##  Signal <= 10 in MS level(s) 2 set to 0 [Thu Dec 10 15:15:25 2026]
+    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Thu Dec 10 15:15:25 2026]
 
 It is possible to add also custom functions to the processing queue of a
 `Spectra` object. Such a function must take a peaks matrix as its first
@@ -1006,9 +1006,9 @@ each peak by a value which can be passed with argument `y`.
     ##  ... 20 more variables/columns.
     ## Lazy evaluation queue: 3 processing step(s)
     ## Processing:
-    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
-    ##  Signal <= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]
-    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]
+    ##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]
+    ##  Signal <= 10 in MS level(s) 2 set to 0 [Thu Dec 10 15:15:25 2026]
+    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Thu Dec 10 15:15:25 2026]
 
 Object `sps_2` has now 3 processing steps in its lazy evaluation queue.
 Calling
@@ -1334,9 +1334,9 @@ of the `sps_rep` object persistent.
     ## 4         2        NA        NA
     ##  ... 20 more variables/columns.
     ## Processing:
-    ##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]
-    ##  Signal <= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]
-    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]
+    ##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]
+    ##  Signal <= 10 in MS level(s) 2 set to 0 [Thu Dec 10 15:15:25 2026]
+    ##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Thu Dec 10 15:15:25 2026]
     ##  ...1 more processings. Use 'processingLog' to list all.
 
 Before
@@ -1794,7 +1794,7 @@ for additional supported parameters).
 `fl`` ``<-`` `[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)`\
 [`export`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``sps``, `[`MsBackendMzR`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``, file ``=`` ``fl``)`
 
-    ## Writing file file4f986854cf26...OK
+    ## Writing file file511a6c9fadf5...OK
 
 To evaluate which of the spectra variables were exported, we load the
 exported data again and identify spectra variables in the original file
@@ -1820,8 +1820,8 @@ the number of spectra). As an example we export below the spectrum 1 and
 `fls`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)``, `[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``)``)`\
 [`export`](https://rformassspectrometry.github.io/Spectra/reference/Spectra.md)`(``sps``, `[`MsBackendMzR`](https://rformassspectrometry.github.io/Spectra/reference/MsBackend.md)`(``)``, file ``=`` ``fls``[`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``, ``1``, ``2``)``]``)`
 
-    ## Writing file file4f981b3a9ea...OK
-    ## Writing file file4f9870b3b969...OK
+    ## Writing file file511a4b7c2a7d...OK
+    ## Writing file file511a71c3733d...OK
 
 A more realistic use case for mzML export would be to export MS data
 after processing, such as smoothing (using the
@@ -1867,7 +1867,7 @@ backend.
     ## 1862         1   259.752       931
     ##  ... 34 more variables/columns.
     ## Processing:
-    ##  Switch backend from MsBackendMzR to MsBackendMemory [Wed Dec  9 07:02:03 2026]
+    ##  Switch backend from MsBackendMzR to MsBackendMemory [Thu Dec 10 15:15:29 2026]
 
 With the call the full peak data was imported from the original mzML
 files into the object. This has obviously an impact on the object’s
@@ -1889,8 +1889,8 @@ still keeps the information about the originating files:
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataOrigin`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_sciex``)``)``)`
 
-    ## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
-    ## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"
+    ## [1] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"
+    ## [4] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"
 
 ## Backends
 
@@ -1950,8 +1950,8 @@ parameter allows us to specify the storage location of the HDF5 file.
 \
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`basename`](https://rdrr.io/pkg/BiocGenerics/man/path.html)`(`[`dataStorage`](https://rformassspectrometry.github.io/Spectra/reference/spectraData.md)`(``sps_tmt``)``)``)`
 
-    ## [1] "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5"
-    ## [4] "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5"
+    ## [1] "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5"
+    ## [4] "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5"
 
 A (possibly incomplete) list of R packages providing additional backends
 that add support for additional data types or storage options is
@@ -2158,7 +2158,7 @@ computer.
     ## 
     ## other attached packages:
     ##  [1] msentropy_0.1.4     Rcpp_1.1.2          MsCoreUtils_1.26.0 
-    ##  [4] MsDataHub_1.14.0    Spectra_1.25.1      BiocParallel_1.48.0
+    ##  [4] MsDataHub_1.14.0    Spectra_1.25.2      BiocParallel_1.48.0
     ##  [7] S4Vectors_0.52.1    BiocGenerics_0.60.1 generics_0.1.4     
     ## [10] BiocStyle_2.42.0   
     ## 
@@ -2183,7 +2183,7 @@ computer.
     ## [52] withr_3.0.3            filelock_1.0.3         rappdirs_0.3.4        
     ## [55] bit64_4.8.6            XVector_0.54.0         httr_1.4.9            
     ## [58] rmarkdown_2.32         bit_4.6.0              otel_0.3.0            
-    ## [61] png_0.1-9              ragg_1.5.2             memoise_2.0.1         
+    ## [61] png_0.1-9              ragg_1.6.0             memoise_2.0.1         
     ## [64] evaluate_1.0.5         knitr_1.52             IRanges_2.48.0        
     ## [67] BiocFileCache_3.4.0    rlang_1.3.0            glue_1.8.1            
     ## [70] DBI_1.4.0              mzR_2.48.0             BiocManager_1.30.27   

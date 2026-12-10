@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Spectra</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.25.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.25.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -89,7 +89,7 @@ Louail [aut] (ORCID: <a href="https://orcid.org/0009-0007-5429-6846" class="exte
 [ctb] (ORCID: <a href="https://orcid.org/0000-0003-0541-7369" class="external-link uri">https://orcid.org/0000-0003-0541-7369</a>), Nir Shahaf
 [ctb], Mar Garcia-Aloy [ctb] (ORCID: <a href="https://orcid.org/0000-0002-1330-6610" class="external-link uri">https://orcid.org/0000-0002-1330-6610</a>), Guillaume
 Deflandre [ctb] (ORCID: <a href="https://orcid.org/0009-0008-1257-2416" class="external-link uri">https://orcid.org/0009-0008-1257-2416</a>), Ahlam Mentag
-[ctb] (ORCID: <a href="https://orcid.org/0009-0008-5438-7067" class="external-link uri">https://orcid.org/0009-0008-5438-7067</a>)<br><strong>Last modified:</strong> 2026-12-09 06:45:39.59153<br><strong>Compiled</strong>: Wed Dec 9 07:01:38 2026</p>
+[ctb] (ORCID: <a href="https://orcid.org/0009-0008-5438-7067" class="external-link uri">https://orcid.org/0009-0008-5438-7067</a>)<br><strong>Last modified:</strong> 2026-12-10 14:58:29.373965<br><strong>Compiled</strong>: Thu Dec 10 15:15:04 2026</p>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -163,9 +163,9 @@ backend.</p>
 <span><span class="co">##  ... 34 more variables/columns.</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## file(s):</span></span>
-<span><span class="co">## 4c654c9facc_7861</span></span>
-<span><span class="co">## 4f542c83119_7862</span></span>
-<span><span class="co">## 4c6560bf22c9_7859</span></span>
+<span><span class="co">## 4de76461e33b_7861</span></span>
+<span><span class="co">## 50d66d1942d3_7862</span></span>
+<span><span class="co">## 4de77924e921_7859</span></span>
 <span><span class="co">##  ... 1 more files</span></span></code></pre>
 <p>The resulting <code>Spectra</code> uses a <code>MsBackendMzR</code>
 for data representation. This backend does only load general spectra
@@ -232,13 +232,13 @@ processing.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/processingChunkSize.html">processingChunkFactor</a></span><span class="op">(</span><span class="va">sps_mzr</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/table.html" class="external-link">table</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
-<span><span class="co">##  /github/home/.cache/R/ExperimentHub/4c654c9facc_7861 </span></span>
+<span><span class="co">## /github/home/.cache/R/ExperimentHub/4de76461e33b_7861 </span></span>
 <span><span class="co">##                                                  7602 </span></span>
-<span><span class="co">##  /github/home/.cache/R/ExperimentHub/4f542c83119_7862 </span></span>
+<span><span class="co">## /github/home/.cache/R/ExperimentHub/50d66d1942d3_7862 </span></span>
 <span><span class="co">##                                                  8999 </span></span>
-<span><span class="co">## /github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859 </span></span>
+<span><span class="co">## /github/home/.cache/R/ExperimentHub/4de77924e921_7859 </span></span>
 <span><span class="co">##                                                   931 </span></span>
-<span><span class="co">## /github/home/.cache/R/ExperimentHub/4c6511a5aaef_7860 </span></span>
+<span><span class="co">## /github/home/.cache/R/ExperimentHub/4de71ca3bd53_7860 </span></span>
 <span><span class="co">##                                                   931</span></span></code></pre>
 <p>The data would thus be split and processed by the original file, from
 which the data is imported. We next specifically define the chunk-size
@@ -394,7 +394,7 @@ should be split for parallel processing.</li>
 <span><span class="co">## [8] base     </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## other attached packages:</span></span>
-<span><span class="co">## [1] MsDataHub_1.14.0    Spectra_1.25.1      BiocParallel_1.48.0</span></span>
+<span><span class="co">## [1] MsDataHub_1.14.0    Spectra_1.25.2      BiocParallel_1.48.0</span></span>
 <span><span class="co">## [4] S4Vectors_0.52.1    BiocGenerics_0.60.1 generics_0.1.4     </span></span>
 <span><span class="co">## [7] BiocStyle_2.42.0   </span></span>
 <span><span class="co">## </span></span>
@@ -418,7 +418,7 @@ should be split for parallel processing.</li>
 <span><span class="co">## [49] magrittr_2.0.5         withr_3.0.3            filelock_1.0.3        </span></span>
 <span><span class="co">## [52] rappdirs_0.3.4         bit64_4.8.6            XVector_0.54.0        </span></span>
 <span><span class="co">## [55] httr_1.4.9             rmarkdown_2.32         bit_4.6.0             </span></span>
-<span><span class="co">## [58] otel_0.3.0             png_0.1-9              ragg_1.5.2            </span></span>
+<span><span class="co">## [58] otel_0.3.0             png_0.1-9              ragg_1.6.0            </span></span>
 <span><span class="co">## [61] memoise_2.0.1          evaluate_1.0.5         knitr_1.52            </span></span>
 <span><span class="co">## [64] IRanges_2.48.0         BiocFileCache_3.4.0    rlang_1.3.0           </span></span>
 <span><span class="co">## [67] Rcpp_1.1.2             glue_1.8.1             DBI_1.4.0             </span></span>

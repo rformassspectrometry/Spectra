@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Spectra</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.25.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.25.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -89,7 +89,7 @@ Louail [aut] (ORCID: <a href="https://orcid.org/0009-0007-5429-6846" class="exte
 [ctb] (ORCID: <a href="https://orcid.org/0000-0003-0541-7369" class="external-link uri">https://orcid.org/0000-0003-0541-7369</a>), Nir Shahaf
 [ctb], Mar Garcia-Aloy [ctb] (ORCID: <a href="https://orcid.org/0000-0002-1330-6610" class="external-link uri">https://orcid.org/0000-0002-1330-6610</a>), Guillaume
 Deflandre [ctb] (ORCID: <a href="https://orcid.org/0009-0008-1257-2416" class="external-link uri">https://orcid.org/0009-0008-1257-2416</a>), Ahlam Mentag
-[ctb] (ORCID: <a href="https://orcid.org/0009-0008-5438-7067" class="external-link uri">https://orcid.org/0009-0008-5438-7067</a>)<br><strong>Last modified:</strong> 2026-12-09 06:45:39.59153<br><strong>Compiled</strong>: Wed Dec 9 07:01:52 2026</p>
+[ctb] (ORCID: <a href="https://orcid.org/0009-0008-5438-7067" class="external-link uri">https://orcid.org/0009-0008-5438-7067</a>)<br><strong>Last modified:</strong> 2026-12-10 14:58:29.373965<br><strong>Compiled</strong>: Thu Dec 10 15:15:19 2026</p>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -281,8 +281,8 @@ and their properties.</p>
 <span><span class="co">##  ... 34 more variables/columns.</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## file(s):</span></span>
-<span><span class="co">## 4c6560bf22c9_7859</span></span>
-<span><span class="co">## 4c6511a5aaef_7860</span></span></code></pre>
+<span><span class="co">## 4de77924e921_7859</span></span>
+<span><span class="co">## 4de71ca3bd53_7860</span></span></code></pre>
 <p>Note that we disabled any parallel processing using the
 <code>register(SerialParam())</code> call. Many functions for
 <code>Spectra</code> objects support parallel processing and will by
@@ -466,8 +466,8 @@ they were extracted or the sample in which they were measured. The
 contrast, returns the originating file names:</p>
 <div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/path.html" class="external-link">basename</a></span><span class="op">(</span><span class="fu"><a href="../reference/spectraData.html">dataOrigin</a></span><span class="op">(</span><span class="va">sps_sciex</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"</span></span>
-<span><span class="co">## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"</span></span></code></pre>
+<pre><code><span><span class="co">## [1] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"</span></span>
+<span><span class="co">## [4] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"</span></span></code></pre>
 <p>The current data storage location of a spectrum can be retrieved with
 the <code>dataStorage</code> variable, which will return an arbitrary
 string for <code>Spectra</code> that use an in-memory backend or the
@@ -477,8 +477,8 @@ file where the data is stored for on-disk backends:</p>
 <pre><code><span><span class="co">## [1] "&lt;memory&gt;" "&lt;memory&gt;" "&lt;memory&gt;"</span></span></code></pre>
 <div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/path.html" class="external-link">basename</a></span><span class="op">(</span><span class="fu"><a href="../reference/spectraData.html">dataStorage</a></span><span class="op">(</span><span class="va">sps_sciex</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"</span></span>
-<span><span class="co">## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"</span></span></code></pre>
+<pre><code><span><span class="co">## [1] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"</span></span>
+<span><span class="co">## [4] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"</span></span></code></pre>
 <p>Certain backends (such as the <code>MsBackendMemory</code> and
 <code>MsBackendDataFrame</code>) support also additional peaks
 variables. At present, these must already be present when the backend
@@ -790,7 +790,7 @@ spectra measured between 175 and 189 seconds in the measurement run.</p>
 <span><span class="co">##  ... 34 more variables/columns.</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## file(s):</span></span>
-<span><span class="co">## 4c6511a5aaef_7860</span></span></code></pre>
+<span><span class="co">## 4de71ca3bd53_7860</span></span></code></pre>
 <p>The equivalent using filter function is shown below, with the added
 benefit that the filtering is recorded in the processing slot.</p>
 <div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
@@ -814,10 +814,10 @@ benefit that the filtering is recorded in the processing slot.</p>
 <span><span class="co">##  ... 34 more variables/columns.</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## file(s):</span></span>
-<span><span class="co">## 4c6511a5aaef_7860</span></span>
+<span><span class="co">## 4de71ca3bd53_7860</span></span>
 <span><span class="co">## Processing:</span></span>
-<span><span class="co">##  Filter: select data origin(s) /github/home/.cache/R/ExperimentHub/4c6511a5aaef_7860 [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Filter: select retention time [175..189] on MS level(s)  [Wed Dec  9 07:01:59 2026]</span></span></code></pre>
+<span><span class="co">##  Filter: select data origin(s) /github/home/.cache/R/ExperimentHub/4de71ca3bd53_7860 [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Filter: select retention time [175..189] on MS level(s)  [Thu Dec 10 15:15:25 2026]</span></span></code></pre>
 <p>Note that the use of the filter functions might be more efficient for
 some backends, depending on their implementation, (e.g. database-based
 backends could <em>translate</em> the filter function into a SQL
@@ -852,7 +852,7 @@ containing another MS2 spectrum for Caffeine.</p>
 <span><span class="co">## 4         2        NA        NA</span></span>
 <span><span class="co">##  ... 20 more variables/columns.</span></span>
 <span><span class="co">## Processing:</span></span>
-<span><span class="co">##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]</span></span></code></pre>
+<span><span class="co">##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]</span></span></code></pre>
 <p>The resulting object contains now the data for all 4 MS2 spectra and
 an union of all spectra variables from both objects.</p>
 <div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
@@ -969,9 +969,9 @@ information about the number of such processing steps can be seen below
 <span><span class="co">##  ... 20 more variables/columns.</span></span>
 <span><span class="co">## Lazy evaluation queue: 2 processing step(s)</span></span>
 <span><span class="co">## Processing:</span></span>
-<span><span class="co">##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Signal &lt;= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]</span></span></code></pre>
+<span><span class="co">##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Signal &lt;= 10 in MS level(s) 2 set to 0 [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Thu Dec 10 15:15:25 2026]</span></span></code></pre>
 <p>It is possible to add also custom functions to the processing queue
 of a <code>Spectra</code> object. Such a function must take a peaks
 matrix as its first argument, have <code>...</code> in the function
@@ -1002,9 +1002,9 @@ be passed with argument <code>y</code>.</p>
 <span><span class="co">##  ... 20 more variables/columns.</span></span>
 <span><span class="co">## Lazy evaluation queue: 3 processing step(s)</span></span>
 <span><span class="co">## Processing:</span></span>
-<span><span class="co">##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Signal &lt;= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]</span></span></code></pre>
+<span><span class="co">##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Signal &lt;= 10 in MS level(s) 2 set to 0 [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Thu Dec 10 15:15:25 2026]</span></span></code></pre>
 <p>Object <code>sps_2</code> has now 3 processing steps in its lazy
 evaluation queue. Calling <code><a href="../reference/spectraData.html">intensity()</a></code> on this object will
 now return intensities that are half of the intensities of the original
@@ -1275,9 +1275,9 @@ of the <code>sps_rep</code> object persistent.</p>
 <span><span class="co">## 4         2        NA        NA</span></span>
 <span><span class="co">##  ... 20 more variables/columns.</span></span>
 <span><span class="co">## Processing:</span></span>
-<span><span class="co">##  Merge 2 Spectra into one [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Signal &lt;= 10 in MS level(s) 2 set to 0 [Wed Dec  9 07:01:59 2026]</span></span>
-<span><span class="co">##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Wed Dec  9 07:01:59 2026]</span></span>
+<span><span class="co">##  Merge 2 Spectra into one [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Signal &lt;= 10 in MS level(s) 2 set to 0 [Thu Dec 10 15:15:25 2026]</span></span>
+<span><span class="co">##  Remove peaks with intensities outside [0.1, Inf] in spectra of MS level(s) 2. [Thu Dec 10 15:15:25 2026]</span></span>
 <span><span class="co">##  ...1 more processings. Use 'processingLog' to list all.</span></span></code></pre>
 <p>Before <code><a href="../reference/addProcessing.html">applyProcessing()</a></code> the lazy evaluation queue
 contained 2 processing steps, which were then applied to the peak data
@@ -1635,7 +1635,7 @@ parameters).</p>
 <div class="sourceCode" id="cb158"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/Spectra.html">export</a></span><span class="op">(</span><span class="va">sps</span>, <span class="fu"><a href="../reference/MsBackend.html">MsBackendMzR</a></span><span class="op">(</span><span class="op">)</span>, file <span class="op">=</span> <span class="va">fl</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Writing file file4f986854cf26...OK</span></span></code></pre>
+<pre><code><span><span class="co">## Writing file file511a6c9fadf5...OK</span></span></code></pre>
 <p>To evaluate which of the spectra variables were exported, we load the
 exported data again and identify spectra variables in the original file
 which could not be exported (because they are not defined variables in
@@ -1656,8 +1656,8 @@ and spectra 2 and 4 to another.</p>
 <div class="sourceCode" id="cb162"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/Spectra.html">export</a></span><span class="op">(</span><span class="va">sps</span>, <span class="fu"><a href="../reference/MsBackend.html">MsBackendMzR</a></span><span class="op">(</span><span class="op">)</span>, file <span class="op">=</span> <span class="va">fls</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Writing file file4f981b3a9ea...OK</span></span>
-<span><span class="co">## Writing file file4f9870b3b969...OK</span></span></code></pre>
+<pre><code><span><span class="co">## Writing file file511a4b7c2a7d...OK</span></span>
+<span><span class="co">## Writing file file511a71c3733d...OK</span></span></code></pre>
 <p>A more realistic use case for mzML export would be to export MS data
 after processing, such as smoothing (using the <code><a href="../reference/addProcessing.html">smooth()</a></code>
 function) and centroiding (using the <code><a href="../reference/addProcessing.html">pickPeaks()</a></code> function)
@@ -1698,7 +1698,7 @@ backend of <code>sps_sciex</code> to the in-memory
 <span><span class="co">## 1862         1   259.752       931</span></span>
 <span><span class="co">##  ... 34 more variables/columns.</span></span>
 <span><span class="co">## Processing:</span></span>
-<span><span class="co">##  Switch backend from MsBackendMzR to MsBackendMemory [Wed Dec  9 07:02:03 2026]</span></span></code></pre>
+<span><span class="co">##  Switch backend from MsBackendMzR to MsBackendMemory [Thu Dec 10 15:15:29 2026]</span></span></code></pre>
 <p>With the call the full peak data was imported from the original mzML
 files into the object. This has obviously an impact on the object’s
 size, which is now much larger than before.</p>
@@ -1713,8 +1713,8 @@ originating files:</p>
 <pre><code><span><span class="co">## [1] "&lt;memory&gt;" "&lt;memory&gt;" "&lt;memory&gt;" "&lt;memory&gt;" "&lt;memory&gt;" "&lt;memory&gt;"</span></span></code></pre>
 <div class="sourceCode" id="cb172"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/path.html" class="external-link">basename</a></span><span class="op">(</span><span class="fu"><a href="../reference/spectraData.html">dataOrigin</a></span><span class="op">(</span><span class="va">sps_sciex</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"</span></span>
-<span><span class="co">## [4] "4c6560bf22c9_7859" "4c6560bf22c9_7859" "4c6560bf22c9_7859"</span></span></code></pre>
+<pre><code><span><span class="co">## [1] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"</span></span>
+<span><span class="co">## [4] "4de77924e921_7859" "4de77924e921_7859" "4de77924e921_7859"</span></span></code></pre>
 </div>
 </div>
 <div class="section level2">
@@ -1767,8 +1767,8 @@ location of the HDF5 file.</p>
 <span><span class="co">## `variableLengthString`, `encoding`, and `level` are ignored.</span></span></code></pre>
 <div class="sourceCode" id="cb179"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/path.html" class="external-link">basename</a></span><span class="op">(</span><span class="fu"><a href="../reference/spectraData.html">dataStorage</a></span><span class="op">(</span><span class="va">sps_tmt</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5"</span></span>
-<span><span class="co">## [4] "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5" "4c659f3cca7_7858.h5"</span></span></code></pre>
+<pre><code><span><span class="co">## [1] "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5"</span></span>
+<span><span class="co">## [4] "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5" "4de71147ea1e_7858.h5"</span></span></code></pre>
 <p>A (possibly incomplete) list of R packages providing additional
 backends that add support for additional data types or storage options
 is provided below:</p>
@@ -1945,7 +1945,7 @@ usable on the second computer.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## other attached packages:</span></span>
 <span><span class="co">##  [1] msentropy_0.1.4     Rcpp_1.1.2          MsCoreUtils_1.26.0 </span></span>
-<span><span class="co">##  [4] MsDataHub_1.14.0    Spectra_1.25.1      BiocParallel_1.48.0</span></span>
+<span><span class="co">##  [4] MsDataHub_1.14.0    Spectra_1.25.2      BiocParallel_1.48.0</span></span>
 <span><span class="co">##  [7] S4Vectors_0.52.1    BiocGenerics_0.60.1 generics_0.1.4     </span></span>
 <span><span class="co">## [10] BiocStyle_2.42.0   </span></span>
 <span><span class="co">## </span></span>
@@ -1970,7 +1970,7 @@ usable on the second computer.</p>
 <span><span class="co">## [52] withr_3.0.3            filelock_1.0.3         rappdirs_0.3.4        </span></span>
 <span><span class="co">## [55] bit64_4.8.6            XVector_0.54.0         httr_1.4.9            </span></span>
 <span><span class="co">## [58] rmarkdown_2.32         bit_4.6.0              otel_0.3.0            </span></span>
-<span><span class="co">## [61] png_0.1-9              ragg_1.5.2             memoise_2.0.1         </span></span>
+<span><span class="co">## [61] png_0.1-9              ragg_1.6.0             memoise_2.0.1         </span></span>
 <span><span class="co">## [64] evaluate_1.0.5         knitr_1.52             IRanges_2.48.0        </span></span>
 <span><span class="co">## [67] BiocFileCache_3.4.0    rlang_1.3.0            glue_1.8.1            </span></span>
 <span><span class="co">## [70] DBI_1.4.0              mzR_2.48.0             BiocManager_1.30.27   </span></span>

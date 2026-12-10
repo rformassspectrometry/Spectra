@@ -13,8 +13,8 @@ Garcia-Aloy \[ctb\] (ORCID: <https://orcid.org/0000-0002-1330-6610>),
 Guillaume Deflandre \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-1257-2416>), Ahlam Mentag \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-5438-7067>)\
-**Last modified:** 2026-12-09 06:45:39.59153\
-**Compiled**: Wed Dec 9 07:01:38 2026
+**Last modified:** 2026-12-10 14:58:29.373965\
+**Compiled**: Thu Dec 10 15:15:04 2026
 
 ## Introduction
 
@@ -100,9 +100,9 @@ object using an `MsBackendMzR` backend.
     ##  ... 34 more variables/columns.
     ## 
     ## file(s):
-    ## 4c654c9facc_7861
-    ## 4f542c83119_7862
-    ## 4c6560bf22c9_7859
+    ## 4de76461e33b_7861
+    ## 50d66d1942d3_7862
+    ## 4de77924e921_7859
     ##  ... 1 more files
 
 The resulting `Spectra` uses a `MsBackendMzR` for data representation.
@@ -187,13 +187,13 @@ processing.
 [`processingChunkFactor`](https://rformassspectrometry.github.io/Spectra/reference/processingChunkSize.md)`(``sps_mzr``)`` ``|>`` `[`table`](https://rdrr.io/pkg/BiocGenerics/man/table.html)`(``)`
 
     ## 
-    ##  /github/home/.cache/R/ExperimentHub/4c654c9facc_7861 
+    ## /github/home/.cache/R/ExperimentHub/4de76461e33b_7861 
     ##                                                  7602 
-    ##  /github/home/.cache/R/ExperimentHub/4f542c83119_7862 
+    ## /github/home/.cache/R/ExperimentHub/50d66d1942d3_7862 
     ##                                                  8999 
-    ## /github/home/.cache/R/ExperimentHub/4c6560bf22c9_7859 
+    ## /github/home/.cache/R/ExperimentHub/4de77924e921_7859 
     ##                                                   931 
-    ## /github/home/.cache/R/ExperimentHub/4c6511a5aaef_7860 
+    ## /github/home/.cache/R/ExperimentHub/4de71ca3bd53_7860 
     ##                                                   931
 
 The data would thus be split and processed by the original file, from
@@ -345,7 +345,7 @@ i.e., based on the `processingChunkFactor`:
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] MsDataHub_1.14.0    Spectra_1.25.1      BiocParallel_1.48.0
+    ## [1] MsDataHub_1.14.0    Spectra_1.25.2      BiocParallel_1.48.0
     ## [4] S4Vectors_0.52.1    BiocGenerics_0.60.1 generics_0.1.4     
     ## [7] BiocStyle_2.42.0   
     ## 
@@ -369,7 +369,7 @@ i.e., based on the `processingChunkFactor`:
     ## [49] magrittr_2.0.5         withr_3.0.3            filelock_1.0.3        
     ## [52] rappdirs_0.3.4         bit64_4.8.6            XVector_0.54.0        
     ## [55] httr_1.4.9             rmarkdown_2.32         bit_4.6.0             
-    ## [58] otel_0.3.0             png_0.1-9              ragg_1.5.2            
+    ## [58] otel_0.3.0             png_0.1-9              ragg_1.6.0            
     ## [61] memoise_2.0.1          evaluate_1.0.5         knitr_1.52            
     ## [64] IRanges_2.48.0         BiocFileCache_3.4.0    rlang_1.3.0           
     ## [67] Rcpp_1.1.2             glue_1.8.1             DBI_1.4.0             

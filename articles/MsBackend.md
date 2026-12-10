@@ -13,8 +13,8 @@ Garcia-Aloy \[ctb\] (ORCID: <https://orcid.org/0000-0002-1330-6610>),
 Guillaume Deflandre \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-1257-2416>), Ahlam Mentag \[ctb\] (ORCID:
 <https://orcid.org/0009-0008-5438-7067>)\
-**Last modified:** 2026-12-09 06:45:39.59153\
-**Compiled**: Wed Dec 9 07:01:28 2026
+**Last modified:** 2026-12-10 14:58:29.373965\
+**Compiled**: Thu Dec 10 15:14:55 2026
 
 ## Introduction
 
@@ -2403,7 +2403,7 @@ the current workspace (which in our case is an instance of our
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] MsCoreUtils_1.26.0  IRanges_2.48.0      Spectra_1.25.1     
+    ## [1] MsCoreUtils_1.26.0  IRanges_2.48.0      Spectra_1.25.2     
     ## [4] BiocParallel_1.48.0 S4Vectors_0.52.1    BiocGenerics_0.60.1
     ## [7] generics_0.1.4      BiocStyle_2.42.0   
     ## 
@@ -2419,7 +2419,7 @@ the current workspace (which in our case is an instance of our
     ## [25] cli_3.6.6              pkgdown_2.2.1.9000     digest_0.6.39         
     ## [28] MetaboCoreUtils_1.22.0 lifecycle_1.0.5        clue_0.3-68           
     ## [31] data.table_1.18.6.1    evaluate_1.0.5         codetools_0.2-20      
-    ## [34] ragg_1.5.2             rmarkdown_2.32         tools_4.7.0           
+    ## [34] ragg_1.6.0             rmarkdown_2.32         tools_4.7.0           
     ## [37] htmltools_0.5.9
 
 ## References

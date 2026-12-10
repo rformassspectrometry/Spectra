@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Spectra</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.25.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.25.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.25" id="spectra-125">Spectra 1.25<a class="anchor" aria-label="anchor" href="#spectra-125"></a></h2>
 <div class="section level3">
-<h3 id="changes-in-1-25">Changes in 1.25.1<a class="anchor" aria-label="anchor" href="#changes-in-1-25"></a></h3>
+<h3 id="changes-in-1-25">Changes in 1.25.2<a class="anchor" aria-label="anchor" href="#changes-in-1-25"></a></h3>
+<ul><li>Fix bug in <code><a href="../reference/filterNoisePeaks.html">filterNoisePeaks()</a></code> that would not skip fitting the model if less than 3 data points would be available (issue <a href="https://github.com/rformassspectrometry/Spectra/issues/394" class="external-link">#394</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-in-1-25-1">Changes in 1.25.1<a class="anchor" aria-label="anchor" href="#changes-in-1-25-1"></a></h3>
 <ul><li>Update tests from the <code>MsBackend</code> test suite to support/accept <code><a href="../reference/spectraData.html">peaksData()</a></code> to return also a <code>list</code> of <code>data.frame</code> (issue <a href="https://github.com/rformassspectrometry/Spectra/issues/392" class="external-link">#392</a>).</li>
 <li>Add additional tests simulating additional (non-numeric) peaks variables.</li>
 </ul></div>
