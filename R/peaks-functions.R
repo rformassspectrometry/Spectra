@@ -848,7 +848,7 @@ joinPeaksNone <- function(x, y, ...) {
         return(x)
     i <- log10(x[, "intensity"])
     n <- which(i < quantile(i, intensityQuantile))
-    if (length(x) <= 3) # only fit if we have at least 4 points
+    if (length(n) <= 3) # only fit if we have at least 4 points
         return(x)
     o <- rank(i)
     m <- rlm(y ~ x, list(x = o[n], y = i[n]))

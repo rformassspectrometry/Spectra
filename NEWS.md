@@ -1,3 +1,11 @@
+# Spectra 1.24
+
+## Changes in 1.24.1
+
+- Fix bug in `filterNoisePeaks()` that would not skip fitting the model if less
+  than 3 data points would be available (issue
+  [#394](https://github.com/rformassspectrometry/Spectra/issues/394)).
+
 # Spectra 1.23
 
 ## Changes in 1.23.7
